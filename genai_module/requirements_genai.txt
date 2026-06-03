@@ -1,0 +1,12 @@
+# MedRoute AI — Gen AI Module Requirements
+# Install: pip install -r requirements_genai.txt
+
+# Google Gemini API
+google-generativeai>=0.7.0
+
+# HTTP (for API extraction)
+requests>=2.31.0
+
+# Utilities
+python-dotenv>=1.0.0    # for loading GEMINI_API_KEY from .env
+colorlog>=6.8.0

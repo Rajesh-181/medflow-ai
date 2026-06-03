@@ -1,0 +1,138 @@
+2026-04-13 21:01:19 [INFO] __main__ — ============================================================
+2026-04-13 21:01:19 [INFO] __main__ —    MedRoute AI — Machine Learning Training Pipeline
+2026-04-13 21:01:19 [INFO] __main__ — ============================================================
+2026-04-13 21:01:19 [INFO] ml_module.data_loader — Generated synthetic dataset: 500 records, 17 columns
+2026-04-13 21:01:19 [INFO] ml_module.data_loader — Dataset split — Train: 350, Val: 50, Test: 100
+2026-04-13 21:01:19 [INFO] __main__ —   Train: 350 | Val: 50 | Test: 100
+2026-04-13 21:01:19 [INFO] ml_module.trainer — ============================================================
+2026-04-13 21:01:19 [INFO] ml_module.trainer —    MedRoute AI — Full Training Pipeline
+2026-04-13 21:01:19 [INFO] ml_module.trainer — ============================================================
+2026-04-13 21:01:19 [INFO] ml_module.trainer — 
+[1/4] Training SeverityClassifier (XGBoost)...
+2026-04-13 21:02:19 [INFO] __main__ — ============================================================
+2026-04-13 21:02:19 [INFO] __main__ —    MedRoute AI — Machine Learning Training Pipeline
+2026-04-13 21:02:19 [INFO] __main__ — ============================================================
+2026-04-13 21:02:19 [INFO] ml_module.data_loader — Generated synthetic dataset: 500 records, 17 columns
+2026-04-13 21:02:19 [INFO] ml_module.data_loader — Dataset split — Train: 350, Val: 50, Test: 100
+2026-04-13 21:02:19 [INFO] __main__ —   Train: 350 | Val: 50 | Test: 100
+2026-04-13 21:02:19 [INFO] ml_module.trainer — ============================================================
+2026-04-13 21:02:19 [INFO] ml_module.trainer —    MedRoute AI — Full Training Pipeline
+2026-04-13 21:02:19 [INFO] ml_module.trainer — ============================================================
+2026-04-13 21:02:19 [INFO] ml_module.trainer — 
+[1/4] Training SeverityClassifier (XGBoost)...
+2026-04-13 21:02:19 [INFO] ml_module.models — SeverityClassifier training complete.
+2026-04-13 21:02:19 [INFO] ml_module.trainer — 
+[2/4] Training EmergencyRoutingModel (Random Forest)...
+2026-04-13 21:02:21 [INFO] ml_module.models — EmergencyRoutingModel trained.
+2026-04-13 21:02:21 [INFO] ml_module.trainer — 
+[3/4] Training HospitalSelectionModel (Gradient Boosting)...
+2026-04-13 21:02:21 [INFO] ml_module.models — Training HospitalSelectionModel (Gradient Boosting)...
+2026-04-13 21:02:27 [INFO] ml_module.models — HospitalSelectionModel training complete.
+2026-04-13 21:02:27 [INFO] ml_module.trainer — 
+[4/4] Training OutcomePredictionModel (XGBoost Regressor)...
+2026-04-13 21:02:27 [INFO] ml_module.models — Training OutcomePredictionModel (XGBoost Regressor)...
+2026-04-13 21:02:27 [INFO] ml_module.models — OutcomePredictionModel training complete.
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+==================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — Evaluating: SeverityClassifier
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — ==================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Accuracy       : 0.9100
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Weighted F1    : 0.9105
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Macro F1       : 0.9090
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   ROC-AUC        : 0.9955
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+  Confusion Matrix:
+[[25  1  0  0]
+ [ 0 23  2  0]
+ [ 0  2 29  4]
+ [ 0  0  0 14]]
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+  Classification Report:
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —               precision    recall  f1-score   support
+
+         Low       1.00      0.96      0.98        26
+      Medium       0.88      0.92      0.90        25
+        High       0.94      0.83      0.88        35
+    Critical       0.78      1.00      0.88        14
+
+    accuracy                           0.91       100
+   macro avg       0.90      0.93      0.91       100
+weighted avg       0.92      0.91      0.91       100
+
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+==================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — Evaluating: EmergencyRoutingModel
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — ==================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Accuracy       : 0.2000
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Weighted F1    : 0.1931
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Macro F1       : 0.1857
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   ROC-AUC        : 0.6406
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+  Confusion Matrix:
+[[ 4  0  0  2  4  7]
+ [ 0  1  2  3  2  0]
+ [ 2  0  1  4  2  3]
+ [ 1  2  1  4  9  3]
+ [ 2  1  2  4  6  3]
+ [10  1  1  3  6  4]]
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+  Classification Report:
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —               precision    recall  f1-score   support
+
+           0       0.21      0.24      0.22        17
+           1       0.20      0.12      0.15         8
+           2       0.14      0.08      0.11        12
+           3       0.20      0.20      0.20        20
+           4       0.21      0.33      0.26        18
+           5       0.20      0.16      0.18        25
+
+    accuracy                           0.20       100
+   macro avg       0.19      0.19      0.19       100
+weighted avg       0.20      0.20      0.19       100
+
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+==================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — Evaluating: OutcomePredictionModel
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — ==================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   RMSE           : 0.0457
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   MAE            : 0.0375
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   R²             : 0.0058
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —   Bucket Acc±10% : 0.9800
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — 
+======================================================================
+2026-04-13 21:02:27 [INFO] ml_module.evaluator —    MODEL EVALUATION SUMMARY
+2026-04-13 21:02:27 [INFO] ml_module.evaluator — ======================================================================
+2026-04-13 21:02:28 [INFO] ml_module.evaluator — 
+                 Model Accuracy Weighted F1            ROC-AUC   RMSE    MAE     R²
+    SeverityClassifier   0.9100      0.9105  0.995476923076923      -      -      -
+ EmergencyRoutingModel   0.2000      0.1931 0.6406485698699551      -      -      -
+OutcomePredictionModel        -           -                  - 0.0457 0.0375 0.0058
+2026-04-13 21:02:28 [INFO] ml_module.evaluator — Evaluation report saved to reports/evaluation_report.json
+2026-04-13 21:02:28 [INFO] ml_module.predictor — RealTimePredictor: all models loaded in memory.
+2026-04-13 21:02:28 [INFO] __main__ — 
+--- Test Case 1 ---
+2026-04-13 21:02:28 [INFO] __main__ — [MedRoute Prediction]
+  Patient Severity : Critical (class 3)
+  Recommended Hosp : MIOT International
+  Survival Prob    : 89.6%
+  Risk Level       : Low Risk
+  Confidence       : 93.2%
+  Inference Time   : 294.7ms
+2026-04-13 21:02:28 [INFO] __main__ — 
+--- Test Case 2 ---
+2026-04-13 21:02:28 [INFO] __main__ — [MedRoute Prediction]
+  Patient Severity : Medium (class 1)
+  Recommended Hosp : Gleneagles Global
+  Survival Prob    : 89.8%
+  Risk Level       : Low Risk
+  Confidence       : 93.8%
+  Inference Time   : 295.9ms
+2026-04-13 21:02:28 [INFO] __main__ — 
+--- Test Case 3 ---
+2026-04-13 21:02:28 [INFO] __main__ — [MedRoute Prediction]
+  Patient Severity : High (class 2)
+  Recommended Hosp : Gleneagles Global
+  Survival Prob    : 89.6%
+  Risk Level       : Low Risk
+  Confidence       : 93.3%
+  Inference Time   : 306.4ms

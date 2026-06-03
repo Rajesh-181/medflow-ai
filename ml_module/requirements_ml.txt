@@ -1,0 +1,25 @@
+# MedRoute AI — ML Module Requirements
+# Install: pip install -r requirements_ml.txt
+
+# Core ML
+scikit-learn>=1.4.0
+xgboost>=2.0.3
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Model persistence
+joblib>=1.3.0
+
+# Explainability (optional but recommended)
+shap>=0.44.0
+
+# Visualisation (optional)
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.18.0
+
+# Hyperparameter tuning
+optuna>=3.5.0       # alternative to GridSearchCV for large search spaces
+
+# Logging
+colorlog>=6.8.0
